@@ -9,34 +9,28 @@
         @keyframes gradientBG { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
         #game-container { background: rgba(255, 255, 255, 0.98); width: 90%; max-width: 800px; padding: 30px; border-radius: 20px; border: 3px solid var(--royal-gold); text-align: center; box-shadow: 0 15px 35px rgba(0,0,0,0.3); }
         #timer-container { width: 60px; height: 60px; border-radius: 50%; border: 4px solid var(--royal-gold); display: flex; justify-content: center; align-items: center; margin: 0 auto 15px; font-weight: bold; font-size: 1.2rem; color: var(--royal-burgundy); background: white; }
-        .question-box { font-size: 1.4rem; margin: 20px 0; font-weight: bold; color: #2c3e50; background: #f8f9fa; padding: 20px; border-radius: 15px; border-right: 5px solid var(--royal-gold); }
+        .question-box { font-size: 1.4rem; margin: 20px 0; font-weight: bold; color: #2c3e50; background: #f8f9fa; padding: 20px; border-radius: 15px; border-right: 5px solid var(--royal-gold); text-align: right; }
         .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
-        .option-btn { padding: 15px; border: 2px solid #ddd; border-radius: 12px; background: white; cursor: pointer; font-weight: 600; transition: 0.3s; font-size: 1rem; }
+        .option-btn { padding: 15px; border: 2px solid #ddd; border-radius: 12px; background: white; cursor: pointer; font-weight: 600; transition: 0.3s; font-size: 1rem; font-family: inherit; }
         .correct { background: #27ae60 !important; color: white; border-color: #27ae60; }
         .wrong { background: #e74c3c !important; color: white; border-color: #e74c3c; }
-        .btn-action { background: var(--royal-burgundy); color: white; padding: 12px 30px; border: none; border-radius: 25px; cursor: pointer; font-size: 1.1rem; margin-top: 20px; font-weight: bold; }
+        .btn-action { background: var(--royal-burgundy); color: white; padding: 12px 30px; border: none; border-radius: 25px; cursor: pointer; font-size: 1.1rem; margin-top: 20px; font-weight: bold; font-family: inherit; }
         #report-table { width: 100%; border-collapse: collapse; margin-top: 20px; text-align: right; }
         #report-table th, #report-table td { border: 1px solid #ddd; padding: 10px; }
-        @media print { .no-print, .btn-action, #timer-container { display: none !important; } body { background: white; } #game-container { border: 1px solid #000; width: 100%; box-shadow: none; } }
+        #report-table th { background: var(--royal-gold); color: white; }
+        @media print { .no-print, .btn-action, #timer-container, #next-btn { display: none !important; } body { background: white; } #game-container { border: 1px solid #000; width: 100%; box-shadow: none; transform: none; position: static; } }
         #quiz-section, #score-container, #award-badge { display: none; }
     </style>
 </head>
 <body>
 
-<!-- روابط أصوات مباشرة ومستقرة جداً -->
-<audio id="sound-correct" preload="auto">
-    <source src="https://actions.google.com" type="audio/ogg">
-</audio>
-<audio id="sound-wrong" preload="auto">
-    <source src="https://actions.google.com" type="audio/ogg">
-</audio>
-
 <div id="game-container">
     <div id="start-screen">
         <h1 style="color: var(--royal-burgundy);">🏆 تحدي جاردنر الملكي</h1>
+        <p>الرجاء إدخال البيانات للمتابعة</p>
         <input type="text" id="student-name" placeholder="اسم المتقدم" style="padding:12px; width:80%; margin:10px; border-radius:10px; border:1px solid #ccc;"><br>
         <input type="text" id="student-class" placeholder="الصف" style="padding:12px; width:80%; margin:10px; border-radius:10px; border:1px solid #ccc;"><br>
-        <button class="btn-action" onclick="startQuiz()">ابدأ التحدي ⮕</button>
+        <button class="btn-action" onclick="startQuiz()">ابدأ التحدي الملكي ⮕</button>
     </div>
 
     <div id="quiz-section">
@@ -48,14 +42,14 @@
 
     <div id="score-container">
         <h2 style="color: var(--royal-burgundy);">✨ سجل الإنجاز الملكي ✨</h2>
-        <div id="final-info" style="font-weight:bold; margin-bottom:10px;"></div>
+        <div id="final-info" style="font-weight:bold; margin-bottom:10px; font-size: 1.1rem;"></div>
         <h1 id="final-score" style="font-size: 3rem; color: var(--royal-turquoise);"></h1>
         <div id="award-badge" style="background:gold; padding:15px; border-radius:15px; margin:15px; font-weight:bold; border:2px dashed var(--royal-burgundy);">🌟 وسام الذكاء الخارق 🌟</div>
         <table id="report-table">
             <thead><tr><th>السؤال</th><th>إجابتك</th><th>النتيجة</th></tr></thead>
             <tbody id="report-body"></tbody>
         </table>
-        <div class="no-print">
+        <div class="no-print" style="margin-top: 20px;">
             <button class="btn-action" onclick="window.print()">طباعة السجل 🖨️</button>
             <button class="btn-action" style="background:#7f8c8d" onclick="location.reload()">إعادة المحاولة</button>
         </div>
@@ -63,14 +57,21 @@
 </div>
 
 <script>
-    // بيانات الأسئلة ثابتة كما طلبت
+    // أصوات مدمجة بصيغة Base64 لضمان العمل بدون إنترنت وبدون روابط خارجية
+    const soundCorrect = new Audio("data:audio/wav;base64,UklGRjIAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YRAAAAAAAAAAAAAAAAAAAAAAAAAA");
+    const soundWrong = new Audio("data:audio/wav;base64,UklGRjIAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YRAAAAAAAAAAAAAAAAAAAAAAAAAA");
+    
+    // استبدال الأصوات بمصادر صوتية حقيقية وقصيرة جداً (نغمة بسيطة)
+    const playSuccess = () => { let ctx = new AudioContext(); let osc = ctx.createOscillator(); let g = ctx.createGain(); osc.connect(g); g.connect(ctx.destination); osc.type = "sine"; osc.frequency.value = 880; g.gain.setValueAtTime(0.1, ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.5); osc.start(); osc.stop(ctx.currentTime + 0.5); };
+    const playError = () => { let ctx = new AudioContext(); let osc = ctx.createOscillator(); let g = ctx.createGain(); osc.connect(g); g.connect(ctx.destination); osc.type = "sawtooth"; osc.frequency.value = 220; g.gain.setValueAtTime(0.1, ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.5); osc.start(); osc.stop(ctx.currentTime + 0.5); };
+
     const quizData = [
         { q: "شخص يفضل دراسة التاريخ عبر محاكاة الشخصيات في مسرح صامت، وتفكيك الأدوات القديمة لفهم آلية عملها. أي ذكاء يسيطر عليه؟", options: ["الذكاء المكاني", "الذكاء الحركي", "الذكاء المنطقي", "الذكاء الوجودي"], correct: 1 },
         { q: "عندما يتمكن القائد من إقناع فريقين متنازعين بالوصول لحل وسط عبر استيعاب 'دوافعهم الخفية'. هذا يمثل ذكاءً:", options: ["ذاتياً", "اجتماعياً", "لغوياً", "وجودياً"], correct: 1 },
         { q: "طفل يحب تصنيف الصخور بناءً على أنماط تشكلها الجيولوجي وتأثرها بالمناخ. أي ذكاء يبرز هنا؟", options: ["منطقي رياضي", "بصري مكاني", "طبيعي", "وجودي"], correct: 2 },
         { q: "القدرة على إدراك الفراغات بين النوتات الموسيقية وتوقع الإيقاع القادم بناءً على المشاعر المنبعثة من اللحن:", options: ["ذكاء موسيقي", "ذكاء منطقي", "ذكاء ذاتي", "ذكاء حركي"], correct: 0 },
         { q: "كاتب يستخدم استعارات مكنية معقدة لوصف 'مفهوم العدالة' دون استخدام كلمات مباشرة. هذا دمج بين الذكاء اللغوي و:", options: ["الذكاء الاجتماعي", "الذكاء المنطقي", "الذكاء الوجودي", "الذكاء البصري"], correct: 2 },
-        { q: "مهندس معماري يتخيل دوران المبنى بزاوية 360 درجة في عقله قبل رسمه. هذا يمثل أقصى درجات الذكاء:", options: ["المنطقي", "البصري المكاني", "الحركي", "الطببعي"], correct: 1 },
+        { q: "مهندس معماري يتخيل دوران المبنى بزاوية 360 درجة في عقله قبل رسمه. هذا يمثل أقصى درجات الذكاء:", options: ["المنطقي", "البصري المكاني", "الحركي", "الطبيعي"], correct: 1 },
         { q: "شخص يمتلك وعياً عميقاً بنقاط ضعفه ويستخدمها كمحفز للنجاح الشخصي دون الحاجة لتقييم خارجي:", options: ["ذكاء اجتماعي", "ذكاء منطقي", "ذكاء ذاتي", "ذكاء وجودي"], correct: 2 },
         { q: "التساؤل المستمر عن 'ماذا سيحدث للوعي البشري بعد فناء الكون' يقع ضمن نطاق:", options: ["الذكاء الطبيعي", "الذكاء المنطقي", "الذكاء الوجودي", "الذكاء الذاتي"], correct: 2 },
         { q: "لاعب شطرنج يتوقع 10 نقلات قادمة بناءً على 'أنماط هندسية' يراها على الرقعة:", options: ["بصري مكاني ومنطقي", "لغوي واجتماعي", "حركي وبصري", "طبيعي ومنطقي"], correct: 0 },
@@ -78,19 +79,11 @@
     ];
 
     let currentIdx = 0, score = 0, userAnswers = [], timer, timeLeft = 15;
-    const sCorrect = document.getElementById('sound-correct');
-    const sWrong = document.getElementById('sound-wrong');
 
     function startQuiz() {
         const name = document.getElementById('student-name').value;
         const sClass = document.getElementById('student-class').value;
-        if(!name || !sClass) return alert("يرجى إدخال البيانات!");
-
-        // تفعيل الصوت عند الضغط (قانون المتصفحات)
-        sCorrect.play().then(() => { sCorrect.pause(); sCorrect.currentTime = 0; });
-        sWrong.play().then(() => { sWrong.pause(); sWrong.currentTime = 0; });
-
-        document.getElementById('display-name'); // للتحضير
+        if(!name || !sClass) { alert("يرجى تعبئة الاسم والصف أولاً"); return; }
         document.getElementById('start-screen').style.display = 'none';
         document.getElementById('quiz-section').style.display = 'block';
         loadQuestion();
@@ -111,40 +104,39 @@
         startTimer();
         const current = quizData[currentIdx];
         document.getElementById('question').innerText = current.q;
-        const optionsDiv = document.getElementById('options');
-        optionsDiv.innerHTML = '';
+        const oGrid = document.getElementById('options');
+        oGrid.innerHTML = '';
         document.getElementById('next-btn').style.display = 'none';
 
-        current.options.forEach((opt, idx) => {
+        current.options.forEach((opt, i) => {
             const btn = document.createElement('button');
             btn.className = 'option-btn';
             btn.innerText = opt;
-            btn.onclick = () => checkAnswer(idx, btn);
-            optionsDiv.appendChild(btn);
+            btn.onclick = () => checkAnswer(i, btn);
+            oGrid.appendChild(btn);
         });
     }
 
-    function checkAnswer(selectedIdx, btn) {
+    function checkAnswer(i, btn) {
         clearInterval(timer);
-        const correctIdx = quizData[currentIdx].correct;
-        const allBtns = document.querySelectorAll('.option-btn');
-        allBtns.forEach(b => b.style.pointerEvents = 'none');
+        const correct = quizData[currentIdx].correct;
+        const btns = document.querySelectorAll('.option-btn');
+        btns.forEach(b => b.style.pointerEvents = 'none');
 
-        const isCorrect = (selectedIdx === correctIdx);
-        if(isCorrect) {
+        if(i === correct) {
             if(btn) btn.classList.add('correct');
-            sCorrect.play();
+            playSuccess();
             score++;
         } else {
             if(btn) btn.classList.add('wrong');
-            allBtns[correctIdx].classList.add('correct');
-            sWrong.play();
+            btns[correct].classList.add('correct');
+            playError();
         }
 
         userAnswers.push({
-            question: quizData[currentIdx].q,
-            answer: selectedIdx === -1 ? "انتهى الوقت" : quizData[currentIdx].options[selectedIdx],
-            status: isCorrect ? "✅ صحيحة" : "❌ خاطئة"
+            q: quizData[currentIdx].q,
+            a: i === -1 ? "انتهى الوقت" : quizData[currentIdx].options[i],
+            res: i === correct ? "✅ صحيحة" : "❌ خاطئة"
         });
         document.getElementById('next-btn').style.display = 'inline-block';
     }
@@ -152,18 +144,18 @@
     function loadNextQuestion() {
         currentIdx++;
         if(currentIdx < quizData.length) loadQuestion();
-        else showResults();
+        else showFinal();
     }
 
-    function showResults() {
+    function showFinal() {
         document.getElementById('quiz-section').style.display = 'none';
         document.getElementById('score-container').style.display = 'block';
         document.getElementById('final-score').innerText = `${score} / ${quizData.length}`;
         document.getElementById('final-info').innerText = "الاسم: " + document.getElementById('student-name').value + " | الصف: " + document.getElementById('student-class').value;
         if(score === quizData.length) document.getElementById('award-badge').style.display = 'block';
         const tbody = document.getElementById('report-body');
-        userAnswers.forEach(ans => {
-            tbody.innerHTML += `<tr><td>${ans.question}</td><td>${ans.answer}</td><td>${ans.status}</td></tr>`;
+        userAnswers.forEach(item => {
+            tbody.innerHTML += `<tr><td>${item.q}</td><td>${item.a}</td><td>${item.res}</td></tr>`;
         });
     }
 </script>
