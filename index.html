@@ -5,7 +5,7 @@
     <title>تحدي جاردنر الملكي</title>
     <style>
         :root { --royal-burgundy: #800020; --royal-gold: #D4AF37; --royal-turquoise: #008080; }
-        body { font-family: 'Segoe UI', sans-serif; margin: 0; min-height: 100vh; display: flex; justify-content: center; align-items: center; background: linear-gradient(-45deg, #800020, #008080, #2c3e50, #D4AF37); background-size: 400% 400%; animation: gradientBG 15s ease infinite; }
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; margin: 0; min-height: 100vh; display: flex; justify-content: center; align-items: center; background: linear-gradient(-45deg, #800020, #008080, #2c3e50, #D4AF37); background-size: 400% 400%; animation: gradientBG 15s ease infinite; }
         @keyframes gradientBG { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
         #game-container { background: rgba(255, 255, 255, 0.98); width: 90%; max-width: 800px; padding: 30px; border-radius: 20px; border: 3px solid var(--royal-gold); text-align: center; box-shadow: 0 15px 35px rgba(0,0,0,0.3); }
         #timer-container { width: 60px; height: 60px; border-radius: 50%; border: 4px solid var(--royal-gold); display: flex; justify-content: center; align-items: center; margin: 0 auto 15px; font-weight: bold; font-size: 1.2rem; color: var(--royal-burgundy); background: white; }
@@ -17,26 +17,26 @@
         .btn-action { background: var(--royal-burgundy); color: white; padding: 12px 30px; border: none; border-radius: 25px; cursor: pointer; font-size: 1.1rem; margin-top: 20px; font-weight: bold; }
         #report-table { width: 100%; border-collapse: collapse; margin-top: 20px; text-align: right; }
         #report-table th, #report-table td { border: 1px solid #ddd; padding: 10px; }
-        @media print { .no-print, .btn-action, #timer-container { display: none !important; } body { background: white; } #game-container { border: 1px solid #D4AF37; width: 100%; box-shadow: none; } }
+        @media print { .no-print, .btn-action, #timer-container { display: none !important; } body { background: white; } #game-container { border: 1px solid #000; width: 100%; box-shadow: none; } }
         #quiz-section, #score-container, #award-badge { display: none; }
     </style>
 </head>
 <body>
 
-<!-- ملفات الصوت بروابط مباشرة وموثوقة -->
+<!-- روابط أصوات مباشرة ومستقرة جداً -->
 <audio id="sound-correct" preload="auto">
-    <source src="https://www.soundjay.com" type="audio/mpeg">
+    <source src="https://actions.google.com" type="audio/ogg">
 </audio>
 <audio id="sound-wrong" preload="auto">
-    <source src="https://www.soundjay.com" type="audio/mpeg">
+    <source src="https://actions.google.com" type="audio/ogg">
 </audio>
 
 <div id="game-container">
     <div id="start-screen">
         <h1 style="color: var(--royal-burgundy);">🏆 تحدي جاردنر الملكي</h1>
-        <input type="text" id="student-name" placeholder="اسم المتقدم" style="padding:10px; width:70%; margin:5px;"><br>
-        <input type="text" id="student-class" placeholder="الصف" style="padding:10px; width:70%; margin:5px;"><br>
-        <button class="btn-action" onclick="startQuiz()">ابدأ التحدي الملكي ⮕</button>
+        <input type="text" id="student-name" placeholder="اسم المتقدم" style="padding:12px; width:80%; margin:10px; border-radius:10px; border:1px solid #ccc;"><br>
+        <input type="text" id="student-class" placeholder="الصف" style="padding:12px; width:80%; margin:10px; border-radius:10px; border:1px solid #ccc;"><br>
+        <button class="btn-action" onclick="startQuiz()">ابدأ التحدي ⮕</button>
     </div>
 
     <div id="quiz-section">
@@ -47,28 +47,30 @@
     </div>
 
     <div id="score-container">
-        <h2 style="color: var(--royal-burgundy);">✨ سجل الإنجاز ✨</h2>
+        <h2 style="color: var(--royal-burgundy);">✨ سجل الإنجاز الملكي ✨</h2>
+        <div id="final-info" style="font-weight:bold; margin-bottom:10px;"></div>
         <h1 id="final-score" style="font-size: 3rem; color: var(--royal-turquoise);"></h1>
-        <div id="award-badge" style="background:gold; padding:15px; border-radius:10px; margin:10px; font-weight:bold;">🌟 وسام الذكاء الخارق 🌟</div>
+        <div id="award-badge" style="background:gold; padding:15px; border-radius:15px; margin:15px; font-weight:bold; border:2px dashed var(--royal-burgundy);">🌟 وسام الذكاء الخارق 🌟</div>
         <table id="report-table">
             <thead><tr><th>السؤال</th><th>إجابتك</th><th>النتيجة</th></tr></thead>
             <tbody id="report-body"></tbody>
         </table>
         <div class="no-print">
-            <button class="btn-action" onclick="window.print()">طباعة التقرير 🖨️</button>
-            <button class="btn-action" style="background:#7f8c8d" onclick="location.reload()">إعادة</button>
+            <button class="btn-action" onclick="window.print()">طباعة السجل 🖨️</button>
+            <button class="btn-action" style="background:#7f8c8d" onclick="location.reload()">إعادة المحاولة</button>
         </div>
     </div>
 </div>
 
 <script>
+    // بيانات الأسئلة ثابتة كما طلبت
     const quizData = [
         { q: "شخص يفضل دراسة التاريخ عبر محاكاة الشخصيات في مسرح صامت، وتفكيك الأدوات القديمة لفهم آلية عملها. أي ذكاء يسيطر عليه؟", options: ["الذكاء المكاني", "الذكاء الحركي", "الذكاء المنطقي", "الذكاء الوجودي"], correct: 1 },
         { q: "عندما يتمكن القائد من إقناع فريقين متنازعين بالوصول لحل وسط عبر استيعاب 'دوافعهم الخفية'. هذا يمثل ذكاءً:", options: ["ذاتياً", "اجتماعياً", "لغوياً", "وجودياً"], correct: 1 },
         { q: "طفل يحب تصنيف الصخور بناءً على أنماط تشكلها الجيولوجي وتأثرها بالمناخ. أي ذكاء يبرز هنا؟", options: ["منطقي رياضي", "بصري مكاني", "طبيعي", "وجودي"], correct: 2 },
         { q: "القدرة على إدراك الفراغات بين النوتات الموسيقية وتوقع الإيقاع القادم بناءً على المشاعر المنبعثة من اللحن:", options: ["ذكاء موسيقي", "ذكاء منطقي", "ذكاء ذاتي", "ذكاء حركي"], correct: 0 },
         { q: "كاتب يستخدم استعارات مكنية معقدة لوصف 'مفهوم العدالة' دون استخدام كلمات مباشرة. هذا دمج بين الذكاء اللغوي و:", options: ["الذكاء الاجتماعي", "الذكاء المنطقي", "الذكاء الوجودي", "الذكاء البصري"], correct: 2 },
-        { q: "مهندس معماري يتخيل دوران المبنى بزاوية 360 درجة في عقله قبل رسمه. هذا يمثل أقصى درجات الذكاء:", options: ["المنطقي", "البصري المكاني", "الحركي", "الطبيعي"], correct: 1 },
+        { q: "مهندس معماري يتخيل دوران المبنى بزاوية 360 درجة في عقله قبل رسمه. هذا يمثل أقصى درجات الذكاء:", options: ["المنطقي", "البصري المكاني", "الحركي", "الطببعي"], correct: 1 },
         { q: "شخص يمتلك وعياً عميقاً بنقاط ضعفه ويستخدمها كمحفز للنجاح الشخصي دون الحاجة لتقييم خارجي:", options: ["ذكاء اجتماعي", "ذكاء منطقي", "ذكاء ذاتي", "ذكاء وجودي"], correct: 2 },
         { q: "التساؤل المستمر عن 'ماذا سيحدث للوعي البشري بعد فناء الكون' يقع ضمن نطاق:", options: ["الذكاء الطبيعي", "الذكاء المنطقي", "الذكاء الوجودي", "الذكاء الذاتي"], correct: 2 },
         { q: "لاعب شطرنج يتوقع 10 نقلات قادمة بناءً على 'أنماط هندسية' يراها على الرقعة:", options: ["بصري مكاني ومنطقي", "لغوي واجتماعي", "حركي وبصري", "طبيعي ومنطقي"], correct: 0 },
@@ -76,18 +78,19 @@
     ];
 
     let currentIdx = 0, score = 0, userAnswers = [], timer, timeLeft = 15;
+    const sCorrect = document.getElementById('sound-correct');
+    const sWrong = document.getElementById('sound-wrong');
 
     function startQuiz() {
         const name = document.getElementById('student-name').value;
         const sClass = document.getElementById('student-class').value;
-        if(!name || !sClass) return alert("يرجى إدخال الاسم والصف!");
+        if(!name || !sClass) return alert("يرجى إدخال البيانات!");
 
-        // فك حظر الصوت في المتصفح عن طريق تشغيل صامت عند أول ضغطة
-        document.getElementById('sound-correct').play().then(() => {
-            document.getElementById('sound-correct').pause();
-            document.getElementById('sound-correct').currentTime = 0;
-        });
+        // تفعيل الصوت عند الضغط (قانون المتصفحات)
+        sCorrect.play().then(() => { sCorrect.pause(); sCorrect.currentTime = 0; });
+        sWrong.play().then(() => { sWrong.pause(); sWrong.currentTime = 0; });
 
+        document.getElementById('display-name'); // للتحضير
         document.getElementById('start-screen').style.display = 'none';
         document.getElementById('quiz-section').style.display = 'block';
         loadQuestion();
@@ -127,15 +130,15 @@
         const allBtns = document.querySelectorAll('.option-btn');
         allBtns.forEach(b => b.style.pointerEvents = 'none');
 
-        const isCorrect = selectedIdx === correctIdx;
+        const isCorrect = (selectedIdx === correctIdx);
         if(isCorrect) {
             if(btn) btn.classList.add('correct');
-            document.getElementById('sound-correct').play().catch(e => console.log("Audio play error"));
+            sCorrect.play();
             score++;
         } else {
             if(btn) btn.classList.add('wrong');
             allBtns[correctIdx].classList.add('correct');
-            document.getElementById('sound-wrong').play().catch(e => console.log("Audio play error"));
+            sWrong.play();
         }
 
         userAnswers.push({
@@ -149,13 +152,14 @@
     function loadNextQuestion() {
         currentIdx++;
         if(currentIdx < quizData.length) loadQuestion();
-        else showFinalResults();
+        else showResults();
     }
 
-    function showFinalResults() {
+    function showResults() {
         document.getElementById('quiz-section').style.display = 'none';
         document.getElementById('score-container').style.display = 'block';
         document.getElementById('final-score').innerText = `${score} / ${quizData.length}`;
+        document.getElementById('final-info').innerText = "الاسم: " + document.getElementById('student-name').value + " | الصف: " + document.getElementById('student-class').value;
         if(score === quizData.length) document.getElementById('award-badge').style.display = 'block';
         const tbody = document.getElementById('report-body');
         userAnswers.forEach(ans => {
