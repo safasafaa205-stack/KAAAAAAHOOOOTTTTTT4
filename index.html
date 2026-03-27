@@ -2,142 +2,61 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>تحدي جاردنر الملكي - نسخة الأصوات التفاعلية</title>
+    <title>تحدي جاردنر الملكي</title>
     <style>
-        :root {
-            --royal-burgundy: #800020;
-            --royal-gold: #D4AF37;
-            --royal-turquoise: #008080;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            margin: 0;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: linear-gradient(-45deg, #800020, #008080, #2c3e50, #D4AF37);
-            background-size: 400% 400%;
-            animation: gradientBG 15s ease infinite;
-        }
-
+        :root { --royal-burgundy: #800020; --royal-gold: #D4AF37; --royal-turquoise: #008080; }
+        body { font-family: 'Segoe UI', sans-serif; margin: 0; min-height: 100vh; display: flex; justify-content: center; align-items: center; background: linear-gradient(-45deg, #800020, #008080, #2c3e50, #D4AF37); background-size: 400% 400%; animation: gradientBG 15s ease infinite; }
         @keyframes gradientBG { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
-
-        #game-container {
-            background: rgba(255, 255, 255, 0.98);
-            width: 90%;
-            max-width: 800px;
-            padding: 30px;
-            border-radius: 20px;
-            border: 3px solid var(--royal-gold);
-            text-align: center;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
-            position: relative;
-        }
-
-        #timer-container {
-            width: 60px; height: 60px; border-radius: 50%; border: 4px solid var(--royal-gold);
-            display: flex; justify-content: center; align-items: center; margin: 0 auto 15px;
-            font-weight: bold; font-size: 1.2rem; color: var(--royal-burgundy); background: white;
-        }
-
-        input[type="text"] {
-            padding: 12px; width: 80%; margin: 10px 0; border: 2px solid var(--royal-gold);
-            border-radius: 10px; font-size: 1rem; text-align: center; outline: none;
-        }
-
+        #game-container { background: rgba(255, 255, 255, 0.98); width: 90%; max-width: 800px; padding: 30px; border-radius: 20px; border: 3px solid var(--royal-gold); text-align: center; box-shadow: 0 15px 35px rgba(0,0,0,0.3); }
+        #timer-container { width: 60px; height: 60px; border-radius: 50%; border: 4px solid var(--royal-gold); display: flex; justify-content: center; align-items: center; margin: 0 auto 15px; font-weight: bold; font-size: 1.2rem; color: var(--royal-burgundy); background: white; }
         .question-box { font-size: 1.4rem; margin: 20px 0; font-weight: bold; color: #2c3e50; background: #f8f9fa; padding: 20px; border-radius: 15px; border-right: 5px solid var(--royal-gold); }
-        
         .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
-        
-        .option-btn {
-            padding: 15px; border: 2px solid #ddd; border-radius: 12px;
-            background: white; cursor: pointer; font-weight: 600; transition: 0.3s; font-size: 1rem;
-        }
-
-        .correct { background: #27ae60 !important; color: white; border-color: #27ae60; animation: pulse 0.5s; }
+        .option-btn { padding: 15px; border: 2px solid #ddd; border-radius: 12px; background: white; cursor: pointer; font-weight: 600; transition: 0.3s; font-size: 1rem; }
+        .correct { background: #27ae60 !important; color: white; border-color: #27ae60; }
         .wrong { background: #e74c3c !important; color: white; border-color: #e74c3c; }
-
-        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
-
-        .btn-action {
-            background: var(--royal-burgundy); color: white; padding: 12px 30px;
-            border: none; border-radius: 25px; cursor: pointer; font-size: 1.1rem; margin-top: 20px; font-weight: bold;
-        }
-
-        #award-badge {
-            display: none; background: linear-gradient(gold, #D4AF37); color: var(--royal-burgundy);
-            padding: 15px; border-radius: 15px; margin: 20px 0; font-weight: bold; border: 2px dashed var(--royal-burgundy);
-        }
-
-        #report-table { width: 100%; border-collapse: collapse; margin-top: 20px; text-align: right; font-size: 0.9rem; }
+        .btn-action { background: var(--royal-burgundy); color: white; padding: 12px 30px; border: none; border-radius: 25px; cursor: pointer; font-size: 1.1rem; margin-top: 20px; font-weight: bold; }
+        #report-table { width: 100%; border-collapse: collapse; margin-top: 20px; text-align: right; }
         #report-table th, #report-table td { border: 1px solid #ddd; padding: 10px; }
-        #report-table th { background: var(--royal-gold); color: white; }
-
-        @media print {
-            .no-print, .btn-action, #timer-container { display: none !important; }
-            body { background: white; }
-            #game-container { border: 1px solid #D4AF37; width: 100%; box-shadow: none; margin: 0; padding: 10px; }
-        }
-
-        #quiz-section, #score-container { display: none; }
+        @media print { .no-print, .btn-action, #timer-container { display: none !important; } body { background: white; } #game-container { border: 1px solid #D4AF37; width: 100%; box-shadow: none; } }
+        #quiz-section, #score-container, #award-badge { display: none; }
     </style>
 </head>
 <body>
 
-<!-- ملفات الصوت المحدثة -->
-<audio id="sound-correct">
-    <source src="https://assets.mixkit.co" type="audio/mpeg">
+<!-- ملفات الصوت بروابط مباشرة وموثوقة -->
+<audio id="sound-correct" preload="auto">
+    <source src="https://www.soundjay.com" type="audio/mpeg">
 </audio>
-<audio id="sound-wrong">
-    <source src="https://assets.mixkit.co" type="audio/mpeg">
+<audio id="sound-wrong" preload="auto">
+    <source src="https://www.soundjay.com" type="audio/mpeg">
 </audio>
 
 <div id="game-container">
-    <!-- شاشة البداية -->
     <div id="start-screen">
         <h1 style="color: var(--royal-burgundy);">🏆 تحدي جاردنر الملكي</h1>
-        <p style="font-weight: bold;">أثبت ذكاءك للحصول على الوسام الملكي</p>
-        <input type="text" id="student-name" placeholder="اسم المتقدم للمسابقة" required><br>
-        <input type="text" id="student-class" placeholder="اسم الصف" required><br>
-        <button class="btn-action" onclick="startQuiz()">ابدأ التحدي ⮕</button>
+        <input type="text" id="student-name" placeholder="اسم المتقدم" style="padding:10px; width:70%; margin:5px;"><br>
+        <input type="text" id="student-class" placeholder="الصف" style="padding:10px; width:70%; margin:5px;"><br>
+        <button class="btn-action" onclick="startQuiz()">ابدأ التحدي الملكي ⮕</button>
     </div>
 
-    <!-- قسم الأسئلة -->
     <div id="quiz-section">
         <div id="timer-container">15</div>
-        <div id="info-bar" style="display: flex; justify-content: space-between; margin-bottom: 10px; font-weight: bold; color: var(--royal-turquoise);">
-            <span id="display-name"></span>
-            <span id="display-class"></span>
-        </div>
         <div id="question" class="question-box"></div>
         <div id="options" class="options-grid"></div>
         <button id="next-btn" class="btn-action" style="display:none;" onclick="loadNextQuestion()">السؤال التالي ⮕</button>
     </div>
 
-    <!-- قسم النتائج والسجل المطبوع -->
     <div id="score-container">
-        <h2 style="color: var(--royal-burgundy);">✨ سجل الإنجاز الملكي ✨</h2>
-        <div id="final-info" style="font-weight: bold; font-size: 1.2rem;"></div>
+        <h2 style="color: var(--royal-burgundy);">✨ سجل الإنجاز ✨</h2>
         <h1 id="final-score" style="font-size: 3rem; color: var(--royal-turquoise);"></h1>
-        
-        <div id="award-badge">🌟 وسام الذكاء الخارق: تقديراً للدقة والسرعة العالية! 🌟</div>
-
+        <div id="award-badge" style="background:gold; padding:15px; border-radius:10px; margin:10px; font-weight:bold;">🌟 وسام الذكاء الخارق 🌟</div>
         <table id="report-table">
-            <thead>
-                <tr>
-                    <th>السؤال</th>
-                    <th>إجابتك</th>
-                    <th>النتيجة</th>
-                </tr>
-            </thead>
+            <thead><tr><th>السؤال</th><th>إجابتك</th><th>النتيجة</th></tr></thead>
             <tbody id="report-body"></tbody>
         </table>
-
         <div class="no-print">
-            <button class="btn-action" onclick="window.print()">طباعة التقرير والوسام 🖨️</button>
-            <button class="btn-action" style="background:#7f8c8d" onclick="location.reload()">إعادة المحاولة</button>
+            <button class="btn-action" onclick="window.print()">طباعة التقرير 🖨️</button>
+            <button class="btn-action" style="background:#7f8c8d" onclick="location.reload()">إعادة</button>
         </div>
     </div>
 </div>
@@ -161,14 +80,14 @@
     function startQuiz() {
         const name = document.getElementById('student-name').value;
         const sClass = document.getElementById('student-class').value;
-        if(!name || !sClass) return alert("فضلاً أدخل الاسم والصف!");
+        if(!name || !sClass) return alert("يرجى إدخال الاسم والصف!");
 
-        // تفعيل الأصوات مسبقاً (مهم جداً للمتصفحات)
-        document.getElementById('sound-correct').load();
-        document.getElementById('sound-wrong').load();
+        // فك حظر الصوت في المتصفح عن طريق تشغيل صامت عند أول ضغطة
+        document.getElementById('sound-correct').play().then(() => {
+            document.getElementById('sound-correct').pause();
+            document.getElementById('sound-correct').currentTime = 0;
+        });
 
-        document.getElementById('display-name').innerText = "👤 المتحدي: " + name;
-        document.getElementById('display-class').innerText = "🏫 الصف: " + sClass;
         document.getElementById('start-screen').style.display = 'none';
         document.getElementById('quiz-section').style.display = 'block';
         loadQuestion();
@@ -177,14 +96,10 @@
     function startTimer() {
         clearInterval(timer);
         timeLeft = 15;
-        const timerElem = document.getElementById('timer-container');
-        timerElem.style.borderColor = "var(--royal-gold)";
-        timerElem.innerText = timeLeft;
-
+        document.getElementById('timer-container').innerText = timeLeft;
         timer = setInterval(() => {
             timeLeft--;
-            timerElem.innerText = timeLeft;
-            if(timeLeft <= 5) timerElem.style.borderColor = "red";
+            document.getElementById('timer-container').innerText = timeLeft;
             if(timeLeft <= 0) { clearInterval(timer); checkAnswer(-1, null); }
         }, 1000);
     }
@@ -215,12 +130,12 @@
         const isCorrect = selectedIdx === correctIdx;
         if(isCorrect) {
             if(btn) btn.classList.add('correct');
-            document.getElementById('sound-correct').play(); // صوت النجاح
+            document.getElementById('sound-correct').play().catch(e => console.log("Audio play error"));
             score++;
         } else {
             if(btn) btn.classList.add('wrong');
             allBtns[correctIdx].classList.add('correct');
-            document.getElementById('sound-wrong').play(); // صوت الخطأ
+            document.getElementById('sound-wrong').play().catch(e => console.log("Audio play error"));
         }
 
         userAnswers.push({
@@ -241,7 +156,6 @@
         document.getElementById('quiz-section').style.display = 'none';
         document.getElementById('score-container').style.display = 'block';
         document.getElementById('final-score').innerText = `${score} / ${quizData.length}`;
-        document.getElementById('final-info').innerText = `${document.getElementById('display-name').innerText} | ${document.getElementById('display-class').innerText}`;
         if(score === quizData.length) document.getElementById('award-badge').style.display = 'block';
         const tbody = document.getElementById('report-body');
         userAnswers.forEach(ans => {
